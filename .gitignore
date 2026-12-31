@@ -1,0 +1,13 @@
+# Compilation
+target/
+bin/
+obj/
+/publish/
+# Dossiers prêts à publier, générés pour chaque version
+/github/
+# Données privées
+settings.json
+*.log
+*.pem
+*.key
+.env*

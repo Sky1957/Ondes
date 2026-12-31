@@ -1,0 +1,242 @@
+{
+  "UUID": "com.sky.apbcplus",
+  "Name": "Ondes",
+  "Version": "4.3.3.0",
+  "Author": "Sky",
+  "Description": "Pilote Ondes : le son et la musique de votre téléphone sur le PC, d'une touche.",
+  "Icon": "imgs/plugin",
+  "Category": "Ondes",
+  "CategoryIcon": "imgs/category",
+  "CodePath": "bin/Ondes.StreamDeck.exe",
+  "SDKVersion": 2,
+  "Software": { "MinimumVersion": "6.5" },
+  "OS": [{ "Platform": "windows", "MinimumVersion": "10" }],
+  "Profiles": [{ "Name": "Ondes Appel", "DeviceType": 0, "ReadOnly": false, "DontAutoSwitchWhenInstalled": true }],
+  "Actions": [
+    {
+      "UUID": "com.sky.apbcplus.toggle",
+      "Name": "Connecter / déconnecter le téléphone",
+      "Tooltip": "Recevoir (ou couper) le son du téléphone sur ce PC",
+      "Icon": "imgs/action-toggle",
+      "PropertyInspectorPath": "pi/index.html",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-off", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.auto",
+      "Name": "Reconnexion automatique",
+      "Tooltip": "Active ou désactive la connexion et la reconnexion automatiques de l'appareil",
+      "Icon": "imgs/action-auto",
+      "PropertyInspectorPath": "pi/index.html",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-auto-off", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.play",
+      "Name": "Lecture / pause (iPhone)",
+      "Tooltip": "Lance ou met en pause la musique de l'iPhone ; affiche le temps écoulé et la progression",
+      "Icon": "imgs/action-play",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-play", "TitleAlignment": "bottom", "FontSize": 9, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.cover",
+      "Name": "Pochette (iPhone)",
+      "Tooltip": "Affiche la pochette et le titre du morceau en cours ; un appui ouvre la page du morceau (Apple Music, Deezer…)",
+      "Icon": "imgs/action-cover",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": false,
+      "States": [{ "Image": "imgs/key-cover-none", "TitleAlignment": "bottom", "FontSize": 9, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.siri",
+      "Name": "Siri (iPhone)",
+      "Tooltip": "Lance Siri sur l'iPhone ; maintenir la touche pour parler",
+      "Icon": "imgs/action-siri",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": false,
+      "States": [{ "Image": "imgs/key-siri", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.battery",
+      "Name": "Batterie (iPhone)",
+      "Tooltip": "Affiche le niveau de batterie de l'iPhone ; un appui ouvre ou ferme le panneau",
+      "Icon": "imgs/action-battery",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": false,
+      "States": [{ "Image": "imgs/key-battery-off", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.next",
+      "Name": "Piste suivante (iPhone)",
+      "Tooltip": "Passe au morceau suivant sur l'iPhone",
+      "Icon": "imgs/action-next",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-next", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.prev",
+      "Name": "Piste précédente (iPhone)",
+      "Tooltip": "Revient au morceau précédent sur l'iPhone",
+      "Icon": "imgs/action-prev",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-prev", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.skipfwd",
+      "Name": "Avancer (iPhone)",
+      "Tooltip": "Avance dans le morceau ou le podcast (15 ou 30 s selon l'app) ; Reculer | Lecture | Avancer côte à côte = barre de progression",
+      "Icon": "imgs/action-skipfwd",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-skip-fwd", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.skipback",
+      "Name": "Reculer (iPhone)",
+      "Tooltip": "Recule dans le morceau ou le podcast (15 ou 30 s selon l'app)",
+      "Icon": "imgs/action-skipback",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-skip-back", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.shuffle",
+      "Name": "Aléatoire (iPhone)",
+      "Tooltip": "Lecture aléatoire : allumée quand elle est active ; chaque appui passe au mode suivant",
+      "Icon": "imgs/action-play",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-play", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.repeat",
+      "Name": "Répéter (iPhone)",
+      "Tooltip": "Répéter : non, le morceau (1) ou tout ; chaque appui passe au mode suivant",
+      "Icon": "imgs/action-play",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-play", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.like",
+      "Name": "J'aime (iPhone)",
+      "Tooltip": "Ajoute le morceau en cours à tes favoris (Apple Music ; d'autres apps peuvent l'ignorer)",
+      "Icon": "imgs/action-play",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-play", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.call",
+      "Name": "Appel entrant (iPhone)",
+      "Tooltip": "Clignote et affiche l'appelant quand l'iPhone sonne ; appui court = décrocher, maintenir = refuser",
+      "Icon": "imgs/action-call",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": false,
+      "States": [{ "Image": "imgs/key-call-idle", "TitleAlignment": "bottom", "FontSize": 9, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.caller",
+      "Name": "Appelant (page Appel)",
+      "Tooltip": "Initiales et nom de la personne qui appelle ; la page Appel s'affiche toute seule quand l'iPhone sonne",
+      "Icon": "imgs/action-call",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": false,
+      "States": [{ "Image": "imgs/key-call-idle", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.answer",
+      "Name": "Décrocher (iPhone)",
+      "Tooltip": "Décroche l'appel qui sonne sur l'iPhone",
+      "Icon": "imgs/action-call",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-call-idle", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.decline",
+      "Name": "Refuser (iPhone)",
+      "Tooltip": "Refuse l'appel qui sonne sur l'iPhone",
+      "Icon": "imgs/action-call",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-call-idle", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.silence",
+      "Name": "Silence (appel)",
+      "Tooltip": "Coupe la sonnerie de l'iPhone sans refuser l'appel",
+      "Icon": "imgs/action-call",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-call-idle", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.calldown",
+      "Name": "Volume − (appel)",
+      "Tooltip": "Baisse le volume de l'appel sur l'iPhone ; maintenir pour baisser en continu",
+      "Icon": "imgs/action-call",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-call-idle", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.callup",
+      "Name": "Volume + (appel)",
+      "Tooltip": "Monte le volume de l'appel sur l'iPhone ; maintenir pour monter en continu",
+      "Icon": "imgs/action-call",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-call-idle", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.callend",
+      "Name": "Fermer la page Appel",
+      "Tooltip": "Revient au profil d'avant (la page Appel reste ouverte pendant un appel décroché depuis le Stream Deck)",
+      "Icon": "imgs/action-call",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": false,
+      "States": [{ "Image": "imgs/key-call-idle", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.volup",      "Name": "Volume + (téléphone)",
+      "Tooltip": "Monte le volume de l'iPhone (ou du son reçu sur le PC) ; maintenir pour monter en continu",
+      "Icon": "imgs/action-volup",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-slider-top-off", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.voldown",
+      "Name": "Volume − (téléphone)",
+      "Tooltip": "Baisse le volume de l'iPhone (ou du son reçu sur le PC) ; maintenir pour baisser en continu",
+      "Icon": "imgs/action-voldown",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-slider-bot-off", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.mute",
+      "Name": "Couper le son (téléphone)",
+      "Tooltip": "Coupe ou rétablit le son du téléphone sur ce PC ; à placer entre Volume + et Volume − pour former un curseur",
+      "Icon": "imgs/action-mute",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-slider-mid-off", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    },
+    {
+      "UUID": "com.sky.apbcplus.panel",      "Name": "Ouvrir / fermer le panneau",
+      "Tooltip": "Affiche le panneau Ondes au-dessus de la barre des tâches ; un second appui le ferme",
+      "Icon": "imgs/action-panel",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/key-panel", "TitleAlignment": "bottom", "FontSize": 10, "ShowTitle": true }]
+    }
+  ]
+}

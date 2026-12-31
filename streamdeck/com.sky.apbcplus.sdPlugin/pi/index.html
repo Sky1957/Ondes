@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <!-- Aucune ressource externe : seul le WebSocket local du logiciel Stream Deck est autorisé -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src ws://127.0.0.1:*; base-uri 'none'; form-action 'none'" />
+  <title>Ondes</title>
+  <style>
+    /* Reprend l'apparence de l'inspecteur de propriétés du logiciel Stream Deck */
+    html, body { margin: 0; background: #2d2d2d; color: #d8d8d8; font: 9pt "Segoe UI", sans-serif; }
+    .row { display: flex; align-items: center; margin: 8px 12px 8px 0; }
+    .row label { width: 96px; flex: none; text-align: right; padding-right: 12px; color: #969696; }
+    select { flex: 1; min-width: 0; height: 26px; background: #3d3d3d; color: #d8d8d8; border: none; border-radius: 0; padding: 0 6px; font: inherit; outline: none; }
+    select:focus { outline: 1px solid #4cc2ff; }
+    .hint { margin: 2px 12px 8px 108px; color: #7a7a7a; line-height: 1.4; }
+    .state { margin: 0 12px 8px 108px; }
+    .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; background: #6a6a6a; vertical-align: 1px; }
+    .dot.connected { background: #4cc2ff; } .dot.connecting { background: #fcb900; } .dot.error { background: #ff6b6b; }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <label for="device">Appareil</label>
+    <select id="device"></select>
+  </div>
+  <div class="state" id="state"></div>
+  <div class="hint" id="hint">Par défaut, la touche agit sur l'appareil connecté, sinon sur le premier appareil appairé.</div>
+
+  <script>
+    let ws, uuid, action, settings = {};
+    const select = document.getElementById('device');
+    const stateEl = document.getElementById('state');
+    const labels = { connected: 'Connecté', connecting: 'Connexion…', error: 'Échec de connexion', disconnected: 'Déconnecté' };
+
+    // Appelée par le logiciel Stream Deck à l'ouverture de l'inspecteur
+    function connectElgatoStreamDeckSocket(port, inUUID, registerEvent, info, actionInfo) {
+      uuid = inUUID;
+      const ai = JSON.parse(actionInfo);
+      action = ai.action;
+      settings = (ai.payload && ai.payload.settings) || {};
+      ws = new WebSocket('ws://127.0.0.1:' + port);
+      ws.onopen = () => {
+        ws.send(JSON.stringify({ event: registerEvent, uuid }));
+        ws.send(JSON.stringify({ event: 'sendToPlugin', action, context: uuid, payload: { request: 'devices' } }));
+      };
+      ws.onmessage = (e) => {
+        let msg;
+        try { msg = JSON.parse(e.data); } catch { return; }
+        if (msg.event === 'sendToPropertyInspector') fill(msg.payload);
+        if (msg.event === 'didReceiveSettings') {
+          settings = (msg.payload && typeof msg.payload.settings === 'object' && msg.payload.settings) || {};
+          select.value = typeof settings.deviceId === 'string' ? settings.deviceId : '';
+        }
+      };
+    }
+
+    // Construit l'état avec des nœuds DOM (jamais de HTML brut) : rien de ce qui arrive ne peut s'exécuter
+    function showState(state, text) {
+      const dot = document.createElement('span');
+      dot.className = 'dot' + (labels[state] ? ' ' + state : '');
+      stateEl.replaceChildren(dot, document.createTextNode(text));
+    }
+
+    function fill(payload) {
+      const online = !!(payload && payload.online);
+      const devices = Array.isArray(payload && payload.devices) ? payload.devices.slice(0, 32)
+        .filter((d) => d && typeof d.id === 'string' && typeof d.name === 'string') : [];
+      select.replaceChildren(new Option('Automatique', ''));
+      for (const d of devices) select.append(new Option(d.name.slice(0, 100), d.id));
+      // Garde l'appareil choisi même s'il n'est pas visible en ce moment
+      if (typeof settings.deviceId === 'string' && settings.deviceId && !devices.some((d) => d.id === settings.deviceId))
+        select.append(new Option(String(settings.deviceName || 'Appareil enregistré').slice(0, 100), settings.deviceId));
+      select.value = typeof settings.deviceId === 'string' ? settings.deviceId : '';
+      select.disabled = !online;
+
+      if (!online) { showState('', 'Ondes n\'est pas lancé'); return; }
+      const current = devices.find((d) => d.id === settings.deviceId) || devices.find((d) => d.state === 'connected') || devices[0];
+      if (current) showState(current.state, current.name.slice(0, 100) + ' — ' + (labels[current.state] || 'État inconnu'));
+      else showState('', 'Aucun appareil appairé');
+    }
+
+    select.addEventListener('change', () => {
+      settings.deviceId = select.value || undefined;
+      settings.deviceName = select.value ? select.selectedOptions[0].text : undefined;
+      ws.send(JSON.stringify({ event: 'setSettings', context: uuid, payload: settings }));
+    });
+  </script>
+</body>
+</html>

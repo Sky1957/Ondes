@@ -1,0 +1,78 @@
+name: Signaler un bug
+description: Quelque chose ne marche pas comme prévu dans Ondes.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci d'aider à améliorer Ondes ! Plus votre description est précise, plus le bug est facile à corriger.
+
+        **Cette page est publique.** Masquez les informations privées sur vos captures et dans le journal, comme le nom de vos téléphones ou de vos contacts.
+
+        Pour une **faille de sécurité**, n'ouvrez pas d'issue : signalez-la en privé dans l'onglet [Security](https://github.com/Sky1957/Ondes/security).
+  - type: textarea
+    id: description
+    attributes:
+      label: Que se passe-t-il ?
+      description: Décrivez le problème, et ce que vous attendiez à la place. Vous pouvez glisser une capture ici.
+      placeholder: Le son arrive sur le PC, mais le bouton pause ne fait rien.
+    validations:
+      required: true
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Comment reproduire le bug ?
+      description: Les étapes, une par une, depuis le lancement d'Ondes.
+      placeholder: |
+        1. Connecter le téléphone
+        2. Lancer un morceau
+        3. Appuyer sur pause dans le panneau
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version d'Ondes
+      description: "Elle est écrite dans `ondes.log`, à la ligne « Ondes … démarré »."
+      placeholder: "4.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: systeme
+    attributes:
+      label: Système
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: linux
+    attributes:
+      label: Si vous êtes sous Linux
+      description: La distribution, le bureau, et X11 ou Wayland.
+      placeholder: Fedora 44, KDE, Wayland
+  - type: input
+    id: telephone
+    attributes:
+      label: Téléphone
+      placeholder: iPhone 15 avec iOS 26, Pixel 8 avec Android 16…
+    validations:
+      required: true
+  - type: textarea
+    id: journal
+    attributes:
+      label: Journal
+      description: "Les dernières lignes de `ondes.log`, dans `%AppData%\\APBCPlus` (Windows) ou `~/.config/ondes` (Linux). Relisez-les avant d'envoyer, pour retirer toute information privée."
+      render: text
+  - type: checkboxes
+    id: verifications
+    attributes:
+      label: Avant d'envoyer
+      options:
+        - label: J'ai vérifié que ce bug n'est pas déjà signalé dans les [issues](https://github.com/Sky1957/Ondes/issues?q=is%3Aissue).
+          required: true
+        - label: Mon message, mes captures et le journal ne contiennent aucune donnée privée.
+          required: true

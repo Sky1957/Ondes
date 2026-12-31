@@ -1,0 +1,31 @@
+name: Proposer une idée
+description: Une nouvelle fonction ou une amélioration pour une prochaine version d'Ondes.
+title: "[Idée] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci pour votre idée ! Une seule idée par issue, c'est plus simple à suivre.
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Quel est votre besoin ?
+      description: Ce que vous cherchez à faire, et ce qui vous gêne aujourd'hui.
+      placeholder: Je veux changer de téléphone sans ouvrir le panneau.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Que proposez-vous ?
+      description: Comment cela marcherait dans Ondes. Vous pouvez glisser un croquis ou une capture, sans données privées.
+    validations:
+      required: true
+  - type: checkboxes
+    id: verifications
+    attributes:
+      label: Avant d'envoyer
+      options:
+        - label: J'ai vérifié que cette idée n'est pas déjà proposée dans les [issues](https://github.com/Sky1957/Ondes/issues?q=is%3Aissue).
+          required: true

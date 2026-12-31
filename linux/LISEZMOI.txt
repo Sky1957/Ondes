@@ -1,0 +1,23 @@
+ONDES POUR LINUX
+
+Installation (sans root) :
+    ./installer.sh
+Désinstallation :
+    ./installer.sh --retirer
+
+Utilisation
+1. Appairez le téléphone (iPhone ou Android) dans les réglages Bluetooth du bureau.
+2. Ouvrez Ondes et cliquez sur la tuile du téléphone : le son sort sur le PC.
+Fermer la fenêtre laisse Ondes dans la barre. Relancer Ondes rouvre la fenêtre.
+
+Il faut
+- une distribution avec glibc 2.28 ou plus : Debian 10, Ubuntu 20.04, Fedora 29, RHEL 8, Arch, openSUSE…
+  Alpine et postmarketOS (musl) ne sont pas pris en charge ; NixOS demande nix-ld.
+- BlueZ, et un son qui sait recevoir du Bluetooth :
+    Debian, Ubuntu, Mint   sudo apt install libspa-0.2-bluetooth   (ou pulseaudio-module-bluetooth)
+    Fedora                 déjà présent
+    Arch                   sudo pacman -S pipewire-audio
+- sous GNOME, l'extension « AppIndicator » pour voir l'icône dans la barre.
+
+Pas disponible sous Linux : Siri, les appels et l'addon Stream Deck.
+Journal en cas de problème : ~/.config/ondes/ondes.log

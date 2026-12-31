@@ -1,0 +1,19 @@
+Ondes
+Copyright 2026 Sky1957
+https://github.com/Sky1957/Ondes
+
+Ondes, créé par Sky1957.
+
+Licence Apache 2.0, limitée par la "Commons Clause" License Condition v1.0 (la
+vente d'Ondes n'est pas autorisée) et complétée par une condition sur la mention
+de l'auteur. Les textes complets sont dans le fichier LICENSE.
+
+Ondes s'inspire d'AudioPlaybackConnector (https://github.com/ysc3839/AudioPlaybackConnector),
+Copyright (c) 2020 Richard Yu, sous licence MIT.
+
+L'interface utilise Slint (https://slint.dev), sous la licence « Slint Royalty-free
+Desktop, Mobile, and Web Applications License 2.0 ». Les bibliothèques incluses dans
+les exécutables et leurs licences sont dans LICENCES-TIERCES.txt.
+
+Apple, iPhone, Siri, Android, Windows, Stream Deck et Discord sont des marques de
+leurs propriétaires. Ondes n'est lié à aucun d'eux.
