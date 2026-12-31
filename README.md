@@ -91,6 +91,7 @@ Sous GNOME, l’extension « AppIndicator » est nécessaire pour voir l’icôn
 - **Moitié gauche d’une tuile** : connecte ou déconnecte le téléphone.
 - **Moitié droite d’une tuile** : active la connexion automatique, au démarrage et après une coupure.
 - **Clic droit sur l’icône** : menu rapide, avec le lancement au démarrage et les pochettes en ligne.
+- **À propos** (bouton « i » du panneau, ou clic droit) : version, auteur, licence, page GitHub et signalement d’un bug.
 
 Le panneau suit le thème clair ou sombre du système et sa couleur d’accent. La carte du morceau prend les couleurs de la pochette.
 

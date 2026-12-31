@@ -1,8 +1,9 @@
 [package]
 name = "ondes"
-version = "4.1.0"
+version = "4.2.0"
 edition = "2024"
 description = "Le son de votre téléphone sur votre PC"
+repository = "https://github.com/Sky1957/Ondes"
 build = "build.rs"
 
 [[bin]]

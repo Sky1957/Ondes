@@ -62,6 +62,7 @@ impl Ui {
         if self.visible.replace(false) {
             self.os.progress.stop();
             let _ = self.flyout.hide();
+            self.flyout.set_about(false);
         }
     }
 

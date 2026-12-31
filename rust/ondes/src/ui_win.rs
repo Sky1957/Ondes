@@ -259,6 +259,7 @@ impl Ui {
         self.os.anim.set(None);
         let _ = self.flyout.hide();
         self.visible.set(false);
+        self.flyout.set_about(false);
         self.os.last_hidden.set(Some(Instant::now()));
     }
 

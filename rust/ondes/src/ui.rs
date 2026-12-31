@@ -70,6 +70,16 @@ impl Ui {
             app().ui.hide_flyout(true);
             crate::os::open_bluetooth_settings();
         });
+        flyout.set_version(env!("CARGO_PKG_VERSION").into());
+        flyout.on_about_toggled(|| app().ui.refresh()); // la hauteur change
+        flyout.on_open_repository(|| {
+            app().ui.hide_flyout(true);
+            crate::browser::open(env!("CARGO_PKG_REPOSITORY"));
+        });
+        flyout.on_report_bug(|| {
+            app().ui.hide_flyout(true);
+            crate::browser::open(concat!(env!("CARGO_PKG_REPOSITORY"), "/issues/new/choose"));
+        });
         flyout.on_quit(|| later(|| app().quit()));
         flyout.on_escape(|| app().ui.hide_flyout(true));
         let os = os::State::new(&flyout);
@@ -98,6 +108,11 @@ impl Ui {
         self.apply_window_theme(set);
         *self.art_id.borrow_mut() = None; // la teinte de la carte dépend du thème
         self.refresh();
+    }
+
+    pub fn show_about(&self) {
+        self.flyout.set_about(true); // avant l'affichage : la fenêtre s'ouvre à la bonne hauteur
+        self.show_flyout();
     }
 
     // ---------- Contenu ----------
@@ -294,6 +309,7 @@ pub fn menu_entries() -> (Vec<MenuData>, Vec<Option<Action>>) {
         item(&mut items, &format!("Statut Discord (musique) · {state}"), s.discord_presence, Some(Box::new(|| app().toggle_discord())));
     }
     drop(s);
+    item(&mut items, "À propos", false, Some(Box::new(|| app().ui.show_about())));
     item(&mut items, "Quitter", false, Some(Box::new(|| app().quit())));
     items.into_iter().unzip()
 }

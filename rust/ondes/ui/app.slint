@@ -1,6 +1,7 @@
 // Panneau (calqué sur les paramètres rapides de Windows 11) et menu de l'icône.
 // Fond : acrylique DWM posé par ui.rs ; ici, seulement le contenu (fonds semi-transparents).
 
+import { AboutSlint, Palette } from "std-widgets.slint";
 import "../../../assets/ondes-icons.ttf"; // pictogrammes de Linux (Segoe n'existe que sous Windows)
 
 export global Theme {
@@ -89,6 +90,39 @@ component IconButton inherits Rectangle {
     }
 }
 
+// Ligne de la page « À propos » qui ouvre une page web
+component LinkRow inherits Rectangle {
+    in property <string> glyph;
+    in property <string> text;
+    callback clicked;
+    height: 36px;
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: Theme.tile-border;
+    background: ta.pressed ? Theme.tile-pressed : ta.has-hover ? Theme.tile-hover : Theme.tile;
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 10px;
+        Glyph { text: root.glyph; }
+        Text {
+            text: root.text;
+            horizontal-stretch: 1;
+            vertical-alignment: center;
+            color: Theme.text;
+        }
+        Glyph {
+            text: "\u{E8A7}";
+            font-size: 12px;
+            color: Theme.subtext;
+        }
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+}
+
 // Moitié de tuile : fond plein d'accent quand activée
 component TileHalf inherits Rectangle {
     in property <string> glyph;
@@ -171,7 +205,7 @@ export component FlyoutWindow inherits Window {
     default-font-family: "Segoe UI";
     default-font-size: 12px;
     width: 360px;
-    height: main.preferred-height;
+    height: root.content-height;
     forward-focus: keys;
 
     // Carte « lecture en cours »
@@ -205,7 +239,13 @@ export component FlyoutWindow inherits Window {
     in property <string> mute-glyph;
     in property <bool> startup;
     in property <bool> notify;
-    out property <length> content-height: main.preferred-height;
+    in property <string> version;
+    in-out property <bool> about; // page « À propos » à la place du panneau
+    changed about => {
+        Palette.color-scheme = Theme.dark ? ColorScheme.dark : ColorScheme.light; // logo de Slint
+        root.about-toggled();
+    }
+    out property <length> content-height: root.about ? about-page.preferred-height : main.preferred-height;
     // Linux sans OpenGL : la zone ajoutée quand la fenêtre grandit n'est pas dessinée. Changer ce fond
     // (invisible) juste après fait redessiner toute la fenêtre.
     property <bool> repaint;
@@ -241,12 +281,15 @@ export component FlyoutWindow inherits Window {
     callback toggle-notify();
     callback settings();
     callback quit();
+    callback about-toggled();
+    callback open-repository();
+    callback report-bug();
     callback escape();
 
     keys := FocusScope {
         key-pressed(e) => {
             if (e.text == Key.Escape) {
-                root.escape();
+                if (root.about) { root.about = false; } else { root.escape(); }
                 return accept;
             }
             reject
@@ -255,7 +298,90 @@ export component FlyoutWindow inherits Window {
 
     Rectangle {
         background: Theme.panel;
+        about-page := VerticalLayout {
+            visible: root.about;
+            padding: 12px;
+            HorizontalLayout {
+                spacing: 4px;
+                IconButton {
+                    glyph: "\u{E72B}";
+                    clicked => { root.about = false; }
+                }
+                Text {
+                    text: "À propos";
+                    font-size: 14px;
+                    font-weight: 600;
+                    color: Theme.text;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+            }
+            VerticalLayout {
+                padding-left: 12px;
+                padding-right: 12px;
+                padding-top: 8px;
+                spacing: 8px;
+                HorizontalLayout {
+                    alignment: center;
+                    Image {
+                        source: @image-url("../../../assets/Ondes-256.png");
+                        width: 80px;
+                        height: 80px;
+                    }
+                }
+                VerticalLayout {
+                    spacing: 2px;
+                    Text {
+                        text: "Ondes";
+                        font-size: 20px;
+                        font-weight: 600;
+                        color: Theme.text;
+                        horizontal-alignment: center;
+                    }
+                    Text {
+                        text: "Version " + root.version;
+                        color: Theme.subtext;
+                        horizontal-alignment: center;
+                    }
+                }
+                VerticalLayout {
+                    padding-top: 6px;
+                    padding-bottom: 6px;
+                    spacing: 6px;
+                    for r in [
+                        { label: "Développeur", value: "Sky1957" },
+                        { label: "Droits", value: "Copyright 2026 Sky1957" },
+                        { label: "Licence", value: "Apache 2.0 avec Commons Clause" },
+                        { label: "Idée d’origine", value: "AudioPlaybackConnector, de Richard Yu (MIT)" },
+                    ]: HorizontalLayout {
+                        Text {
+                            text: r.label;
+                            width: 92px;
+                            color: Theme.subtext;
+                        }
+                        Text {
+                            text: r.value;
+                            color: Theme.text;
+                            wrap: word-wrap;
+                        }
+                    }
+                }
+                LinkRow {
+                    glyph: "\u{E8A5}";
+                    text: "Page GitHub du projet";
+                    clicked => { root.open-repository(); }
+                }
+                LinkRow {
+                    glyph: "\u{E7BA}";
+                    text: "Signaler un bug";
+                    clicked => { root.report-bug(); }
+                }
+                // Exigé par la licence gratuite de Slint
+                AboutSlint { height: self.min-height; }
+            }
+        }
         main := VerticalLayout {
+            visible: !root.about;
             // ---------- Lecture en cours sur l'iPhone ----------
             if root.media-visible: VerticalLayout {
                 padding-left: 18px;
@@ -568,6 +694,11 @@ export component FlyoutWindow inherits Window {
 
                         glyph: "\u{E713}";
                         clicked => { root.settings(); }
+                    }
+                    IconButton {
+
+                        glyph: "\u{E946}";
+                        clicked => { root.about = true; }
                     }
                     IconButton {
 
